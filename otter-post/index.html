@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Otter Post</title>
+<meta name="description" content="Run the pier, dodge the cargo and save the mail with a speedy otter.">
+<meta name="theme-color" content="#8fd0d6">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<canvas id="view" aria-label="Otter Post game view"></canvas>
+<div id="hud" hidden>
+  <div class="num" id="score">0</div>
+  <div class="r">
+    <div class="pill"><svg viewBox="0 0 26 20" aria-hidden="true"><rect x="1" y="1" width="24" height="18" rx="2" fill="#fff" stroke="#0b3a40" stroke-width="2"/><path d="M2 3l11 8 11-8" fill="none" stroke="#0b3a40" stroke-width="2"/><circle cx="13" cy="11" r="3.4" fill="#dc3d26"/></svg><span id="count">0</span></div>
+    <button id="pauseBtn" aria-label="Pause"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h3.5v14H5zM11.500 3H15v14h-3.500z" fill="#0b3a40"/></svg></button>
+  </div>
+</div>
+<div id="pow"></div>
+<div id="toast" class="num" role="status"></div>
+
+<section id="menu" class="card"><div>
+  <div class="top"><div><h1>Otter Post</h1><p class="tale" id="tale" style="margin-top:8px">The mail boat leaves soon. Swipe to dodge the cargo and grab every letter.</p></div>
+    <svg viewBox="0 0 76 92" aria-hidden="true"><rect x="3" y="3" width="70" height="86" fill="#14808a" stroke="#fff" stroke-width="6" stroke-dasharray="7 4"/><rect x="7" y="7" width="62" height="78" fill="#ffc928"/><path d="M7 62q15-8 31 0t31 0v23H7z" fill="#14808a"/><circle cx="21" cy="42" r="6" fill="#6b4327"/><circle cx="55" cy="42" r="6" fill="#6b4327"/><ellipse cx="38" cy="47" rx="21" ry="19" fill="#855632"/><ellipse cx="38" cy="54" rx="13" ry="9" fill="#f3dfc0"/><ellipse cx="38" cy="49" rx="4.500" ry="3.200" fill="#23160e"/><circle cx="30" cy="43" r="2.800" fill="#23160e"/><circle cx="46" cy="43" r="2.800" fill="#23160e"/><path d="M14 35q24-9 48 0-4-20-24-20T14 35z" fill="#dc3d26"/></svg></div>
+  <div class="keys"><span><kbd>←</kbd><kbd>→</kbd> lane</span><span><kbd>↑</kbd> jump</span><span><kbd>↓</kbd> slide</span></div>
+  <button class="go" id="play">Start running</button>
+  <div class="coats" id="coats"></div>
+  <p class="note" id="note">Letters you collect buy new coats.</p>
+  <p class="note long"><b>Best <span id="best">0</span></b> &nbsp; <b>Letters saved <span id="bank">0</span></b></p>
+</div></section>
+
+<section id="paused" class="card mid" hidden><div>
+  <h2>Paused</h2>
+  <button class="go" id="resume">Keep running</button>
+  <div class="two"><button id="soundBtn">Sound: on</button><button id="buzzBtn">Vibration: on</button><button id="fullBtn">Full screen</button></div>
+  <button id="quit">Back to start</button>
+</div></section>
+
+<section id="over" class="card mid" hidden><div>
+  <h2 id="overT">Splash!</h2>
+  <div class="num fig" id="overS">0</div>
+  <div class="fact"><span>Best score</span><b id="overB">0</b></div>
+  <div class="fact"><span>Letters this run</span><b id="overL">0</b></div>
+  <div class="fact"><span>Distance</span><b id="overD">0 m</b></div>
+  <button class="go" id="again">Run again</button>
+  <button id="toMenu">Change coat</button>
+</div></section>
+
+<script src="game.js"></script>
+</body></html>
